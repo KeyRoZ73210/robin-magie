@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/timeline",
+  "title": "Parcours",
+  "description": "Titre et étapes datées, une ligne par étape.",
+  "category": "forge-blocks",
+  "icon": "backup",
+  "keywords": [
+    "parcours",
+    "frise",
+    "chronologie",
+    "étapes"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

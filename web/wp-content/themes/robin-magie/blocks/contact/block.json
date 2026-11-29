@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/contact",
+  "title": "Contact",
+  "description": "Coordonnées et formulaire de contact (envoi via inc/contact.php).",
+  "category": "forge-blocks",
+  "icon": "email-alt",
+  "keywords": [
+    "contact",
+    "formulaire",
+    "coordonnées"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

@@ -1,0 +1,98 @@
+@use "../config" as *
+
+// Voile de transition entre les pages : un cercle qui s'ouvre et se referme depuis le point cliqué
+.page-transition
+  position: fixed
+  inset: 0
+  z-index: 100000
+  display: flex
+  align-items: center
+  justify-content: center
+  background-color: $color-primary
+  pointer-events: none
+  visibility: hidden
+  // Couvre la page dès le premier affichage, avant que le JavaScript ne prenne la main
+  .pt-enter &
+    visibility: visible
+    animation: page-transition-safety 0s linear 2.5s forwards
+  &--mark
+    opacity: 0
+    .pt-enter &
+      opacity: 1
+  &--logo
+    display: block
+    width: auto
+    height: Max(48px, 4.444vw)
+  &--name
+    font-family: $font-secondary
+    font-size: Max(28px, 2.5vw)
+    letter-spacing: .04em
+    text-transform: uppercase
+    color: $color-secondary
+
+// Anneau lumineux qui précède le voile
+.page-transition-ring
+  position: fixed
+  z-index: 100001
+  width: 0
+  height: 0
+  border: 1px solid $color-tertiary
+  border-radius: 50%
+  box-shadow: 0 0 24px color-mix(in srgb, #{$color-tertiary} 60%, transparent), inset 0 0 24px color-mix(in srgb, #{$color-tertiary} 40%, transparent)
+  pointer-events: none
+  transform: translate(-50%, -50%)
+
+// Étincelles au clic sur les boutons
+.sparkle
+  position: fixed
+  z-index: 100002
+  width: 6px
+  height: 6px
+  margin: -3px 0 0 -3px
+  border-radius: 50%
+  background-color: $color-tertiary
+  box-shadow: 0 0 8px $color-tertiary
+  pointer-events: none
+  &--light
+    background-color: $color-secondary
+    box-shadow: 0 0 8px $color-secondary
+
+@keyframes page-transition-safety
+  to
+    visibility: hidden
+
+// Halo qui suit la souris (motion/spotlight.js)
+.has-spotlight
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    z-index: 1
+    background: radial-gradient(circle Max(200px, 18vw) at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, #{$color-tertiary} 16%, transparent), transparent 70%)
+    opacity: var(--spot, 0)
+    pointer-events: none
+    mix-blend-mode: screen
+    transition: opacity .6s ease-in-out
+
+// Lien souligné : le trait part vers la droite puis revient depuis la gauche
+@keyframes link-redraw
+  0%
+    background-position: 100% 100%
+    background-size: 100% 1px
+  45%
+    background-position: 100% 100%
+    background-size: 0 1px
+  55%
+    background-position: 0 100%
+    background-size: 0 1px
+  100%
+    background-position: 0 100%
+    background-size: 100% 1px
+
+// Visiteur qui demande moins d'animations : effets de survol quasi instantanés
+@media (prefers-reduced-motion: reduce)
+  *,
+  ::before,
+  ::after
+    transition-duration: .01ms !important
+    animation-duration: .01ms !important

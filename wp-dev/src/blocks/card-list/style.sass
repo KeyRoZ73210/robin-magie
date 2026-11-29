@@ -1,0 +1,33 @@
+@use '../../assets/sass/config' as *
+
+.card-list
+  padding-top: Max(64px, 6.667vw)
+  padding-bottom: Max(64px, 6.667vw)
+  .row
+    row-gap: Max(32px, 2.222vw)
+  &--header
+    @include section-header
+  &--item
+    @include hover-zoom
+    position: relative
+    display: flex
+    flex-direction: column
+    gap: 16px
+  &--img
+    @include media-frame
+    aspect-ratio: 4 / 5
+    margin-bottom: 4px
+  &--item-title
+    @include card-title
+    a::after
+      content: ""
+      position: absolute
+      inset: 0
+  &--text
+    margin: 0
+    font-size: 16px
+    color: $text-muted
+  &--eyebrow
+    @include eyebrow
+  &--link
+    @include link-underline

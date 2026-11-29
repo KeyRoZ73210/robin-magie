@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/text-image",
+  "title": "Texte + image",
+  "description": "Texte (surtitre, titre, contenu, lien) à côté d'une image.",
+  "category": "forge-blocks",
+  "icon": "align-pull-right",
+  "keywords": [
+    "texte",
+    "image",
+    "présentation",
+    "prestation"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

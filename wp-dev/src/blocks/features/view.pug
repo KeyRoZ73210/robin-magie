@@ -1,0 +1,31 @@
+section(class!="features <?= $boxed ? 'features--boxed ' : '' ?>colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      <?php if ($eyebrow || $title || $header_link) : ?>
+      .col-12.features--header
+        div
+          <?php if ($eyebrow) : ?>
+          span.features--eyebrow <?= esc_html($eyebrow) ?>
+          <?php endif; ?>
+          <?php if ($title) : ?>
+          h2.features--title <?= nl2br(esc_html($title)) ?>
+          <?php endif; ?>
+        <?php if ($header_link) : ?>
+        a.features--link(href!="<?= esc_url($header_link['url']) ?>" target!="<?= esc_attr($header_link['target']) ?>") <?= esc_html($header_link['title']) ?>
+        <?php endif; ?>
+      <?php endif; ?>
+      <?php foreach ($items as $item) : ?>
+      div(class!="col-12 col-md-6 col-lg-<?= $col_lg ?> features--item")
+        <?php if (!empty($item['icon'])) : ?>
+        .features--icon <?= wp_img($item['icon'], 'thumbnail', ['alt' => '', 'aria-hidden' => 'true']) ?>
+        <?php endif; ?>
+        <?php if (!empty($item['label'])) : ?>
+        span.features--label <?= esc_html($item['label']) ?>
+        <?php endif; ?>
+        <?php if (!empty($item['title'])) : ?>
+        h3.features--item-title <?= esc_html($item['title']) ?>
+        <?php endif; ?>
+        <?php if (!empty($item['text'])) : ?>
+        p.features--text <?= nl2br(esc_html($item['text'])) ?>
+        <?php endif; ?>
+      <?php endforeach; ?>

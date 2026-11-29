@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/card-list",
+  "title": "Cartes avec image",
+  "description": "En-tête et cartes cliquables (image, titre, texte, lien).",
+  "category": "forge-blocks",
+  "icon": "grid-view",
+  "keywords": [
+    "cartes",
+    "prestations",
+    "image",
+    "liens"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

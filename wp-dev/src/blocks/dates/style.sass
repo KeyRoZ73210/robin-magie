@@ -1,0 +1,147 @@
+@use '../../assets/sass/config' as *
+
+.dates
+  padding-top: Max(64px, 6.667vw)
+  padding-bottom: Max(64px, 6.667vw)
+  .row
+    row-gap: Max(32px, 2.222vw)
+  &--header
+    @include section-header
+  &--eyebrow
+    @include eyebrow
+  &--title
+    margin: 0
+
+  // Calendrier
+  &--calendar
+    padding: Max(20px, 2.222vw)
+    border: 1px solid $border-soft
+  &--calendar-head
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 16px
+    margin-bottom: 16px
+  &--month
+    margin: 0
+    font-family: $font-secondary
+    font-size: 28px
+    font-weight: 600
+    line-height: 1.15
+    text-transform: capitalize
+  &--nav
+    display: flex
+    align-items: center
+    justify-content: center
+    flex: 0 0 auto
+    width: 44px
+    height: 44px
+    padding: 0
+    border: 1px solid $border-strong
+    border-radius: 50%
+    background: transparent
+    color: inherit
+    cursor: pointer
+    transition: border-color .3s ease, color .3s ease
+    &:hover,
+    &:focus-visible
+      border-color: $color-tertiary
+      color: $color-tertiary
+    &:focus-visible
+      outline: 2px solid $color-tertiary
+      outline-offset: 3px
+  &--grid
+    width: 100%
+    border-collapse: collapse
+    table-layout: fixed
+    th
+      padding: 8px 0
+      font-size: 12px
+      font-weight: 500
+      letter-spacing: .16em
+      text-transform: uppercase
+      color: $text-soft
+    td
+      padding: 2px
+      text-align: center
+  &--day
+    position: relative
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 100%
+    aspect-ratio: 1
+    padding: 0
+    border: 1px solid transparent
+    border-radius: 2px
+    background: transparent
+    font: inherit
+    font-size: 16px
+    color: inherit
+    &-show
+      cursor: pointer
+      transition: border-color .3s ease, background-color .3s ease
+      &:hover,
+      &:focus-visible
+        border-color: $border-strong
+      &:focus-visible
+        outline: 2px solid $color-tertiary
+        outline-offset: 2px
+      &[aria-pressed='true']
+        border-color: $color-tertiary
+        background-color: color-mix(in srgb, #{$color-tertiary} 16%, transparent)
+  &--dot
+    position: absolute
+    bottom: 14%
+    left: 50%
+    width: 6px
+    height: 6px
+    margin-left: -3px
+    border-radius: 50%
+    background: $color-tertiary
+
+  // Détail du spectacle
+  &--panel
+    height: 100%
+    padding: Max(24px, 3vw)
+    border: 1px solid $border-soft
+    background: color-mix(in srgb, currentColor 4%, transparent)
+  &--detail
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 16px
+    &[hidden]
+      display: none
+  &--detail-date
+    @include eyebrow
+    letter-spacing: .24em
+  &--detail-title
+    margin: 0
+    font-family: $font-secondary
+    font-size: clamp(30px, 3vw, 44px)
+    font-weight: 600
+    line-height: 1.1
+  &--facts
+    display: flex
+    flex-wrap: wrap
+    gap: 12px 40px
+    width: 100%
+    margin: 0
+    padding: 16px 0
+    border-top: 1px solid $border-soft
+    border-bottom: 1px solid $border-soft
+    dt
+      font-size: 12px
+      letter-spacing: .16em
+      text-transform: uppercase
+      color: $text-soft
+    dd
+      margin: 4px 0 0
+      font-size: 20px
+  &--detail-text
+    margin: 0
+    color: $text-muted
+  &--empty
+    margin: 0
+    color: $text-muted

@@ -1,0 +1,16 @@
+section(class!="cta colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      .col-12
+        .row.align-items-center.cta--box
+          .col-12.col-lg-8
+            <?php if ($title) : ?>
+            h2.cta--title <?= nl2br(esc_html($title)) ?>
+            <?php endif; ?>
+            <?php if ($text) : ?>
+            p.cta--text <?= nl2br(esc_html($text)) ?>
+            <?php endif; ?>
+          <?php if ($button) : ?>
+          .col-12.col-lg-4.cta--action
+            a.btn.colored--tertiary(href!="<?= esc_url($button['url']) ?>" target!="<?= esc_attr($button['target']) ?>") <?= esc_html($button['title']) ?>
+          <?php endif; ?>

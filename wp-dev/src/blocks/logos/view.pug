@@ -1,0 +1,16 @@
+section(class!="logos colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row.align-items-center
+      <?php if ($title) : ?>
+      .col-12
+        h2.logos--title <?= nl2br(esc_html($title)) ?>
+      <?php endif; ?>
+      <?php foreach ($items as $item) : ?>
+      .col-6.col-md-4.col-lg-3.logos--item
+        <?php $logo = wp_img($item['image'], 'medium', ['alt' => $item['name'] ?? '']); ?>
+        <?php if (!empty($item['url'])) : ?>
+        a(href!="<?= esc_url($item['url']) ?>" target="_blank" rel="noopener") <?= $logo ?>
+        <?php else : ?>
+        <?= $logo ?>
+        <?php endif; ?>
+      <?php endforeach; ?>

@@ -23,20 +23,23 @@ article, aside, dialog, figcaption, figure, footer, header, hgroup, main, nav, s
 
 body
   margin: 0
-  font-size: 1rem
+  font-size: 1.0625rem
   font-weight: 400
-  line-height: 1.5
-  color: #333
+  font-family: $font-primary
+  line-height: 1.6
+  color: $color-secondary
   text-align: left
-  background-color: #fff
+  background-color: $color-primary
   -moz-osx-font-smoothing: grayscale
   -webkit-font-smoothing: antialiased
 
-body.admin-bar .header
-  top: 46px
-@media screen and (min-width: 768px)
+// Barre d'admin WordPress : absolue sous 601 px (elle défile), fixe au-dessus (46 px, puis 32 px dès 783 px)
+@media screen and (min-width: 601px)
   body.admin-bar .header
-    top: 32px 
+    top: 46px
+@media screen and (min-width: 783px)
+  body.admin-bar .header
+    top: 32px
 
 [tabindex="-1"]:focus
   outline: 0 !important
@@ -133,7 +136,7 @@ table
 caption
   padding-top: 0.75rem
   padding-bottom: 0.75rem
-  color: #6c757d
+  color: #A9B4C4
   text-align: left
   caption-side: bottom
 
@@ -218,7 +221,7 @@ hr
   margin-top: 1rem
   margin-bottom: 1rem
   border: 0
-  border-top: 1px solid rgba(0, 0, 0, 0.1)
+  border-top: 1px solid rgba(242, 245, 249, 0.16)
 
 small,
 .small
@@ -242,7 +245,7 @@ small,
 
 code
   font-size: 87.5%
-  color: #e83e8c
+  color: $color-tertiary
   word-break: break-word
 
 a > code
@@ -251,7 +254,7 @@ a > code
 pre
   display: block
   font-size: 87.5%
-  color: #333
+  color: $color-secondary
 
 pre code
   font-size: inherit

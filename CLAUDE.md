@@ -54,7 +54,7 @@ Le champ `color` génère une classe `colored--{value}` sur la balise racine :
 | `primary` | `colored--primary` |
 | `secondary` | `colored--secondary` |
 | `tertiary` | `colored--tertiary` |
-| `4` / `5` / `6` | `colored--4` etc. |
+| `4` | `colored--4` (bleu nuit #0E1522) |
 
 ### Ajouter la couleur de fond à un bloc
 
@@ -70,7 +70,7 @@ $color = $fields['color'] ?? 'none';
 if (is_array($color)) {
 	$color = $color['color'] ?? 'none';
 }
-$color = in_array($color, ['none', 'primary', 'secondary', 'tertiary'], true) ? $color : 'none';
+$color = in_array($color, ['none', 'primary', 'secondary', 'tertiary', '4'], true) ? $color : 'none';
 ```
 
 Dans `view.pug`, la classe se pose sur la balise racine : `colored--<?= esc_attr($color) ?>`.

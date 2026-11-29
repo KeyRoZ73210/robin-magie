@@ -1,0 +1,64 @@
+section(class!="dates colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      <?php if ($eyebrow || $title) : ?>
+      .col-12.dates--header
+        div
+          <?php if ($eyebrow) : ?>
+          span.dates--eyebrow <?= esc_html($eyebrow) ?>
+          <?php endif; ?>
+          <?php if ($title) : ?>
+          h2.dates--title <?= nl2br(esc_html($title)) ?>
+          <?php endif; ?>
+      <?php endif; ?>
+      .col-12.col-lg-6
+        .dates--calendar
+          .dates--calendar-head
+            button.dates--nav.dates--prev(type="button" aria-label="Mois précédent")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M15 5l-7 7 7 7")
+            h3.dates--month(aria-live="polite")
+            button.dates--nav.dates--next(type="button" aria-label="Mois suivant")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M9 5l7 7-7 7")
+          table.dates--grid
+            thead
+              tr
+                th(scope="col" abbr="lundi") L
+                th(scope="col" abbr="mardi") M
+                th(scope="col" abbr="mercredi") M
+                th(scope="col" abbr="jeudi") J
+                th(scope="col" abbr="vendredi") V
+                th(scope="col" abbr="samedi") S
+                th(scope="col" abbr="dimanche") D
+            tbody
+      .col-12.col-lg-6
+        .dates--panel
+          <?php if ($shows) : ?>
+          <?php foreach ($shows as $show) : ?>
+          article.dates--detail(data-date!="<?= esc_attr($show['iso']) ?>")
+            time.dates--detail-date(datetime!="<?= esc_attr($show['iso']) ?>") <?= esc_html($show['label']) ?>
+            <?php if ($show['title']) : ?>
+            h3.dates--detail-title <?= esc_html($show['title']) ?>
+            <?php endif; ?>
+            <?php if ($show['time'] || $show['price']) : ?>
+            dl.dates--facts
+              <?php if ($show['time']) : ?>
+              div
+                dt Heure
+                dd <?= esc_html($show['time']) ?>
+              <?php endif; ?>
+              <?php if ($show['price']) : ?>
+              div
+                dt Prix
+                dd <?= esc_html($show['price']) ?>
+              <?php endif; ?>
+            <?php endif; ?>
+            <?php if ($show['text']) : ?>
+            p.dates--detail-text <?= nl2br(esc_html($show['text'])) ?>
+            <?php endif; ?>
+            a.btn.colored--tertiary(href!="<?= esc_url($show['link']) ?>") Réserver
+          <?php endforeach; ?>
+          <?php else : ?>
+          p.dates--empty Aucune date annoncée pour le moment.
+          <?php endif; ?>

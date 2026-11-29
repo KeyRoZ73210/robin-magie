@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/post-list",
+  "title": "Liste d'articles",
+  "description": "Derniers articles du blog, ou page blog complète (à la une + filtres).",
+  "category": "forge-blocks",
+  "icon": "admin-post",
+  "keywords": [
+    "blog",
+    "articles",
+    "actualités"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

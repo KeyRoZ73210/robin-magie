@@ -12,17 +12,55 @@
   overflow: hidden
 
   // font
-  // font-family: c.$font-tertiary
-  // font-variation-settings: c.$bold
-  font-size: Max(.8em, .9vw)
-  line-height: 145%
-  letter-spacing: Max(0.047em,.07vw)
+  font-size: 1rem
+  font-weight: 600
+  line-height: 1.4
   text-align: center
   word-break: break-word
-  text-transform: uppercase
 
   // style general
-  // border: Max(1px, .2vw)
-  // border-style: solid
-  padding: Max(12px, 1.2vw) Max(25px, 1.7vw)
-  transition: all .5s ease-in-out
+  padding: 16px 32px
+  border: 1px solid transparent
+  border-radius: 2px
+  // Les calques décoratifs (::before, ::after) passent sous le texte
+  isolation: isolate
+  transition: background-color .4s ease-in-out, border-color .4s ease-in-out, color .4s ease-in-out, box-shadow .5s ease-in-out
+  &:focus-visible
+    outline: 2px solid $color-tertiary
+    outline-offset: 3px
+
+  // Version pleine : un reflet balaie le bouton et un halo s'allume au survol
+  &.colored--tertiary
+    &::after
+      content: ""
+      position: absolute
+      inset: 0
+      z-index: -1
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .55) 50%, transparent 75%)
+      transform: translateX(-110%)
+      transition: transform .8s cubic-bezier(.65, 0, .35, 1)
+    &:hover,
+    &:focus-visible
+      background-color: color-mix(in srgb, #{$color-tertiary} 85%, white)
+      box-shadow: 0 10px 34px -8px color-mix(in srgb, #{$color-tertiary} 70%, transparent)
+      &::after
+        transform: translateX(110%)
+
+  // Version contour : le fond monte depuis le bas comme un rideau
+  &--outline
+    border-color: color-mix(in srgb, currentColor 55%, transparent)
+    &::before
+      content: ""
+      position: absolute
+      inset: 0
+      z-index: -1
+      background-color: $color-tertiary
+      transform: scaleY(0)
+      transform-origin: 50% 100%
+      transition: transform .5s cubic-bezier(.65, 0, .35, 1)
+    &:hover,
+    &:focus-visible
+      border-color: $color-tertiary
+      color: $color-primary
+      &::before
+        transform: scaleY(1)

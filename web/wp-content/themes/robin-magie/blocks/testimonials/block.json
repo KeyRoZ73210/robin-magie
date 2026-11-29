@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/testimonials",
+  "title": "Témoignages",
+  "description": "Citations de clients en grille filtrable, ou une à la fois en carrousel.",
+  "category": "forge-blocks",
+  "icon": "format-quote",
+  "keywords": [
+    "témoignages",
+    "avis",
+    "citations",
+    "recommandations"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

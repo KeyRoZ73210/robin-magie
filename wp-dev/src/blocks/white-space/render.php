@@ -6,7 +6,7 @@ $color  = $fields['color'] ?? 'none';
 if (is_array($color)) {
 	$color = $color['color'] ?? 'none';
 }
-$color  = in_array($color, ['none', 'primary', 'secondary', 'tertiary'], true) ? $color : 'none';
+$color  = in_array($color, ['none', 'primary', 'secondary', 'tertiary', '4'], true) ? $color : 'none';
 
 $size_class = function ($value, $custom, $prefix) {
 	$classes = [

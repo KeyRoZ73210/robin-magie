@@ -6,6 +6,7 @@ composer.lock
 .env
 .env.local
 .env.production
+.htaccess-infomaniak.txt
 
 # OS
 .DS_Store

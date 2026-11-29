@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/hero-slider",
+  "title": "Hero slider",
+  "description": "Grand visuel d'ouverture avec une ou plusieurs diapositives.",
+  "category": "forge-blocks",
+  "icon": "slides",
+  "keywords": [
+    "hero",
+    "slider",
+    "diaporama",
+    "accueil"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

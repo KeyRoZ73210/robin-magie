@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/page-header",
+  "title": "En-tête de page",
+  "description": "Surtitre, titre principal (h1) et chapô en haut d'une page intérieure.",
+  "category": "forge-blocks",
+  "icon": "heading",
+  "keywords": [
+    "titre",
+    "en-tête",
+    "h1",
+    "intro"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

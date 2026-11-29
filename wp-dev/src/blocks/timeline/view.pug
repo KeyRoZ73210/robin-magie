@@ -1,0 +1,15 @@
+section(class!="timeline colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      .col-12.col-lg-10.offset-lg-1
+        <?php if ($title) : ?>
+        h2.timeline--title <?= nl2br(esc_html($title)) ?>
+        <?php endif; ?>
+        <?php if ($items) : ?>
+        ol.timeline--list
+          <?php foreach ($items as $item) : ?>
+          li.row.timeline--item
+            span.col-12.col-md-3.timeline--label <?= esc_html($item['label'] ?? '') ?>
+            p.col-12.col-md-9.timeline--text <?= nl2br(esc_html($item['text'] ?? '')) ?>
+          <?php endforeach; ?>
+        <?php endif; ?>

@@ -1,11 +1,11 @@
 @use "./colors.scss" as *
 
 // === FONTS (tokens) ===
-$font-primary: 'Font-1', serif
-$font-secondary: 'Font-2', serif
+$font-primary: 'Inter', sans-serif
+$font-secondary: 'Cormorant Garamond', serif
 
-// wght-80 = good wght for figma
-$figma-correction: 80
+// Les polices ont un vrai axe wght : pas de correction Figma
+$figma-correction: 0
 
 $thin: 'wght' 0
 $light: 'wght' calc(300 - $figma-correction)
@@ -29,3 +29,9 @@ $breakpoint-md: 768px
 $breakpoint-lg: 992px
 $breakpoint-xl: 1200px
 $breakpoint-xxl: 1400px
+// === TEXTE ET BORDURES DÉRIVÉS (justes sur tous les fonds, car tirés de la couleur du texte) ===
+$text-lead: color-mix(in srgb, currentColor 88%, transparent)
+$text-muted: color-mix(in srgb, currentColor 78%, transparent)
+$text-soft: color-mix(in srgb, currentColor 66%, transparent)
+$border-soft: color-mix(in srgb, currentColor 16%, transparent)
+$border-strong: color-mix(in srgb, currentColor 35%, transparent)

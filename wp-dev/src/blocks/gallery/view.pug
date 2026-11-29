@@ -1,0 +1,72 @@
+section(class!="gallery <?= $slider ? 'gallery--slider ' : '' ?>colored--<?= esc_attr($color) ?>")
+  <?php $has_nav = $slider && count($items) > 1; ?>
+  .container-ext
+    .row
+      <?php if ($eyebrow || $title || $header_link || $has_nav) : ?>
+      .col-12.gallery--header
+        div
+          <?php if ($eyebrow) : ?>
+          span.gallery--eyebrow <?= esc_html($eyebrow) ?>
+          <?php endif; ?>
+          <?php if ($title) : ?>
+          h2.gallery--title <?= nl2br(esc_html($title)) ?>
+          <?php endif; ?>
+        <?php if ($header_link || $has_nav) : ?>
+        .gallery--actions
+          <?php if ($header_link) : ?>
+          a.gallery--link(href!="<?= esc_url($header_link['url']) ?>" target!="<?= esc_attr($header_link['target']) ?>") <?= esc_html($header_link['title']) ?>
+          <?php endif; ?>
+          <?php if ($has_nav) : ?>
+          .gallery--nav
+            button.gallery--prev(type="button" aria-label="Photo précédente")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M15 5l-7 7 7 7")
+            button.gallery--next(type="button" aria-label="Photo suivante")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M9 5l7 7-7 7")
+          <?php endif; ?>
+        <?php endif; ?>
+      <?php endif; ?>
+      <?php if (!$slider && count($categories) > 1) : ?>
+      .col-12.gallery--filters(role="group" aria-label="Filtrer la galerie")
+        button.gallery--filter(type="button" aria-pressed="true" data-category="") Tous
+        <?php foreach ($categories as $category) : ?>
+        button.gallery--filter(type="button" aria-pressed="false" data-category!="<?= esc_attr($category) ?>") <?= esc_html($category) ?>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    <?php if ($slider) : ?>
+    .swiper.gallery--items
+      .swiper-wrapper
+        <?php foreach ($items as $item) : ?>
+        figure.swiper-slide.gallery--item
+          .gallery--frame <?= wp_img($item['image'], 'large') ?>
+          <?php if (!empty($item['caption'])) : ?>
+          figcaption.gallery--caption <?= esc_html($item['caption']) ?>
+          <?php endif; ?>
+        <?php endforeach; ?>
+    <?php else : ?>
+    .row.gallery--items
+      <?php foreach ($items as $item) : ?>
+      figure.col-12.col-md-6.col-lg-4.gallery--item(data-category!="<?= esc_attr($item['category'] ?? '') ?>")
+        button.gallery--open.gallery--frame(type="button" aria-label!="<?= esc_attr('Agrandir : ' . ($item['caption'] ?: 'photo')) ?>" data-full!="<?= esc_url(wp_get_attachment_image_url($item['image'], 'full')) ?>")
+          <?= wp_img($item['image'], 'large') ?>
+        <?php if (!empty($item['caption'])) : ?>
+        figcaption.gallery--caption <?= esc_html($item['caption']) ?>
+        <?php endif; ?>
+      <?php endforeach; ?>
+    <?php endif; ?>
+  <?php if (!$slider) : ?>
+  dialog.gallery--lightbox(aria-label="Visionneuse de photos")
+    button.gallery--close(type="button" aria-label="Fermer")
+      svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true")
+        path(d="M6 6l12 12M18 6L6 18")
+    img.gallery--full(src="data:," alt="")
+    p.gallery--lightbox-caption
+    .gallery--lightbox-nav
+      button.gallery--lightbox-prev(type="button" aria-label="Photo précédente")
+        svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+          path(d="M15 5l-7 7 7 7")
+      button.gallery--lightbox-next(type="button" aria-label="Photo suivante")
+        svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+          path(d="M9 5l7 7-7 7")
+  <?php endif; ?>

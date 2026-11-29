@@ -1,0 +1,68 @@
+@use '../../assets/sass/config' as *
+
+.footer
+  padding: Max(48px, 4.444vw) 0 40px
+  border-top: 1px solid $border-soft
+  background-color: $color-primary
+  color: $color-secondary
+  .row
+    row-gap: 40px
+  a
+    color: inherit
+    text-decoration: none
+    transition: color .3s ease-in-out
+    &:hover
+      color: $color-tertiary
+  &--brand
+    display: flex
+    flex-direction: column
+    gap: 8px
+  &--img
+    display: block
+    width: 300px
+    height: 56px
+  &--area
+    margin: 8px 0 0
+    font-size: 15px
+    color: $text-muted
+  &--name
+    font-family: $font-secondary
+    font-size: 30px
+    font-weight: 600
+    line-height: 1.1
+    letter-spacing: .04em
+    text-transform: uppercase
+  &--tagline
+    font-size: 12px
+    letter-spacing: .32em
+    text-transform: uppercase
+    color: $color-tertiary
+  &--menu
+    display: flex
+    flex-direction: column
+    gap: 4px
+    margin: 0
+    padding: 0
+    list-style: none
+    a
+      display: block
+      padding: 8px 0
+  &--contact
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 4px
+    > a
+      padding: 8px 0
+  &--socials
+    display: flex
+    flex-wrap: wrap
+    gap: 4px 20px
+    margin-top: 8px
+    a
+      padding: 8px 0
+      color: $color-tertiary
+  &--legal
+    margin: Max(32px, 3.333vw) 0 0
+    font-size: 13px
+    color: $text-soft

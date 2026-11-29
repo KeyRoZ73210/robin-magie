@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/cta",
+  "title": "Appel à l'action",
+  "description": "Encadré avec titre, texte et bouton (ex. « Me contacter »).",
+  "category": "forge-blocks",
+  "icon": "megaphone",
+  "keywords": [
+    "cta",
+    "contact",
+    "bouton",
+    "appel"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

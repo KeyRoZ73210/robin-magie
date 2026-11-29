@@ -1,0 +1,60 @@
+<?php $post_id = get_the_ID(); $terms = get_the_category($post_id); $category = $terms ? $terms[0] : null; ?>
+<?php [$content, $toc] = theme_article_toc((string) apply_filters('the_content', get_the_content())); ?>
+<?php $posts_page = (int) get_option('page_for_posts'); $blog_url = $posts_page ? get_permalink($posts_page) : theme_page_url('blog'); ?>
+<?php $related = theme_related_posts($post_id); $author_id = (int) get_post_field('post_author', $post_id); $author = trim(get_the_author_meta('first_name', $author_id) . ' ' . get_the_author_meta('last_name', $author_id)) ?: get_the_author_meta('display_name', $author_id); ?>
+<?php $bio = get_the_author_meta('description', $author_id) ?: get_bloginfo('description'); $initials = mb_strtoupper(implode('', array_map(static function ($word) { return mb_substr($word, 0, 1); }, array_slice(preg_split('/\s+/', trim($author)), 0, 2)))); ?>
+article.article.colored--primary
+  .container-ext
+    nav.article--breadcrumb(aria-label="Fil d’Ariane")
+      a(href!="<?= esc_url(home_url('/')) ?>") Accueil
+      span(aria-hidden="true") /
+      a(href!="<?= esc_url($blog_url) ?>") Blog
+      <?php if ($category) : ?>
+      span(aria-hidden="true") /
+      span(aria-current="page") <?= esc_html($category->name) ?>
+      <?php endif; ?>
+    header.article--header
+      <?php if ($category) : ?>
+      span.article--category <?= esc_html($category->name) ?>
+      <?php endif; ?>
+      h1.article--title <?= esc_html(get_the_title()) ?>
+      <?php if (has_excerpt()) : ?>
+      p.article--excerpt <?= esc_html(get_the_excerpt()) ?>
+      <?php endif; ?>
+      p.article--meta
+        | Par <?= esc_html($author) ?> · 
+        time(datetime!="<?= esc_attr(get_the_date('c')) ?>") <?= esc_html(get_the_date()) ?>
+    <?php if (has_post_thumbnail()) : ?>
+    .article--cover <?= get_the_post_thumbnail(null, 'full', ['loading' => 'eager', 'fetchpriority' => 'high']) ?>
+    <?php endif; ?>
+    .row.article--layout
+      .col-12.col-lg-8.article--main
+        <?php if (count($toc) > 1) : ?>
+        nav.article--toc(aria-label="Sommaire")
+          span.article--toc-title Sommaire
+          ol
+            <?php foreach ($toc as $entry) : ?>
+            li
+              a(href!="#<?= esc_attr($entry['id']) ?>") <?= esc_html($entry['title']) ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        .article--content <?= $content ?>
+        .article--author
+          span.article--avatar(aria-hidden="true") <?= esc_html($initials) ?>
+          div
+            span.article--author-name <?= esc_html($author) ?>
+            <?php if ($bio) : ?>
+            p.article--bio <?= esc_html($bio) ?>
+            <?php endif; ?>
+      aside.col-12.col-lg-4.article--aside
+        .article--cta
+          h2.article--cta-title Un événement en préparation ?
+          p Parlez-moi de votre événement et de votre date : je vous réponds rapidement.
+          a.btn.colored--tertiary(href!="<?= esc_url(theme_page_url('contact')) ?>") Me contacter
+        <?php if ($related) : ?>
+        .article--related
+          span.article--related-title À lire aussi
+          <?php foreach ($related as $related_id) : ?>
+          a(href!="<?= esc_url(get_permalink($related_id)) ?>") <?= esc_html(get_the_title($related_id)) ?>
+          <?php endforeach; ?>
+        <?php endif; ?>

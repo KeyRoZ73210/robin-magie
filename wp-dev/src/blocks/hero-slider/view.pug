@@ -1,0 +1,47 @@
+section(class!="hero-slider colored--<?= esc_attr($color) ?>")
+  .swiper.hero-slider--track
+    .swiper-wrapper
+      <?php foreach ($items as $index => $slide) : ?>
+      <?php $button = $link($slide['button'] ?? null); $button_secondary = $link($slide['button_secondary'] ?? null); ?>
+      .hero-slider--slide.swiper-slide
+        <?php if (!empty($slide['image'])) : ?>
+        .hero-slider--img
+          <?= wp_img($slide['image'], 'full', ['loading' => $index ? 'lazy' : 'eager']) ?>
+        <?php endif; ?>
+        .container-ext
+          .row
+            .col-12.col-lg-8.hero-slider--content
+              <?php if (!empty($slide['eyebrow'])) : ?>
+              span.hero-slider--eyebrow <?= esc_html($slide['eyebrow']) ?>
+              <?php endif; ?>
+              <?php if (!empty($slide['title'])) : ?>
+              <<?= $index ? 'p' : 'h1' ?> class="hero-slider--title"><?= nl2br(esc_html($slide['title'])) ?></<?= $index ? 'p' : 'h1' ?>>
+              <?php endif; ?>
+              <?php if (!empty($slide['text'])) : ?>
+              p.hero-slider--text <?= nl2br(esc_html($slide['text'])) ?>
+              <?php endif; ?>
+              <?php if ($button || $button_secondary) : ?>
+              .hero-slider--buttons
+                <?php if ($button) : ?>
+                a.btn.colored--tertiary(href!="<?= esc_url($button['url']) ?>" target!="<?= esc_attr($button['target']) ?>") <?= esc_html($button['title']) ?>
+                <?php endif; ?>
+                <?php if ($button_secondary) : ?>
+                a.btn.btn--outline(href!="<?= esc_url($button_secondary['url']) ?>" target!="<?= esc_attr($button_secondary['target']) ?>") <?= esc_html($button_secondary['title']) ?>
+                <?php endif; ?>
+              <?php endif; ?>
+      <?php endforeach; ?>
+  .container-ext.hero-slider--controls
+    .row
+      .col-12
+        <?php if (count($items) > 1) : ?>
+        .hero-slider--nav
+          .hero-slider--arrows
+            button.hero-slider--prev(type="button" aria-label="Diapositive précédente")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M15 5l-7 7 7 7")
+            button.hero-slider--next(type="button" aria-label="Diapositive suivante")
+              svg(width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                path(d="M9 5l7 7-7 7")
+          .hero-slider--dots
+          span.hero-slider--count(aria-hidden="true")
+        <?php endif; ?>

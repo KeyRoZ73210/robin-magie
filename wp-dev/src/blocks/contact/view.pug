@@ -1,0 +1,74 @@
+section(class!="contact colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      .col-12.col-lg-5.contact--infos
+        <?php if ($eyebrow) : ?>
+        span.contact--eyebrow <?= esc_html($eyebrow) ?>
+        <?php endif; ?>
+        <?php if ($title) : ?>
+        h1.contact--title <?= nl2br(esc_html($title)) ?>
+        <?php endif; ?>
+        <?php if ($text) : ?>
+        p.contact--text <?= nl2br(esc_html($text)) ?>
+        <?php endif; ?>
+        <?php if ($phone) : ?>
+        .contact--info
+          span.contact--label Téléphone
+          a.contact--value(href!="tel:<?= esc_attr(preg_replace('/[^0-9+]/', '', $phone)) ?>") <?= esc_html($phone) ?>
+        <?php endif; ?>
+        <?php if ($email) : ?>
+        .contact--info
+          span.contact--label E-mail
+          a.contact--value.contact--email(href!="mailto:<?= esc_attr($email) ?>") <?= esc_html($email) ?>
+        <?php endif; ?>
+        <?php if ($socials) : ?>
+        .contact--info
+          span.contact--label Réseaux
+          .contact--socials
+            <?php foreach ($socials as $social) : ?>
+            a(href!="<?= esc_url($social['url']) ?>" target="_blank" rel="noopener") <?= esc_html($social['label'] ?: $social['url']) ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
+      .col-12.col-lg-6.offset-lg-6
+        form.contact--form(method="post" action!="<?= esc_url(theme_contact_url()) ?>" novalidate)
+          <?php if ($form_title) : ?>
+          h2.contact--form-title <?= esc_html($form_title) ?>
+          <?php endif; ?>
+          <?= theme_contact_nonce_field() ?>
+          <?= theme_contact_honeypot() ?>
+          .row
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-nom") Nom et prénom
+              input(id!="<?= esc_attr($form_id) ?>-nom" type="text" name="nom" autocomplete="name")
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-entreprise") Structure
+              input(id!="<?= esc_attr($form_id) ?>-entreprise" type="text" name="entreprise" autocomplete="organization" placeholder="Commune, salle, association…")
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-email") E-mail
+                span(aria-hidden="true") &nbsp;*
+              input(id!="<?= esc_attr($form_id) ?>-email" type="email" name="email" autocomplete="email" required)
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-tel") Téléphone
+              input(id!="<?= esc_attr($form_id) ?>-tel" type="tel" name="tel" autocomplete="tel")
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-prestation") Prestation souhaitée
+              select(id!="<?= esc_attr($form_id) ?>-prestation" name="prestation")
+                option(value="") Choisir…
+                option Spectacle sur scène
+                option Close-up
+                option Atelier d’apprentissage
+                option Événement
+                option Autre
+            .col-12.col-md-6.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-date") Date envisagée
+              input(id!="<?= esc_attr($form_id) ?>-date" type="date" name="date")
+            .col-12.contact--field
+              label(for!="<?= esc_attr($form_id) ?>-message") Votre message
+                span(aria-hidden="true") &nbsp;*
+              textarea(id!="<?= esc_attr($form_id) ?>-message" name="message" rows="5" required placeholder="Lieu, public attendu, durée souhaitée…")
+            .col-12.contact--submit
+              button.btn.colored--tertiary(type="submit") Envoyer
+              p.contact--status(role="status" aria-live="polite")
+              <?php if ($form_note) : ?>
+              p.contact--note <?= nl2br(esc_html($form_note)) ?>
+              <?php endif; ?>

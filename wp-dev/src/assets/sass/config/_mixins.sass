@@ -105,3 +105,202 @@
   left: 50%
   top: 50%
   transform: translate(-50%,-50%)
+
+/* ======================================================================== */
+/* STYLE ÉDITORIAL (titres, sur-titres, liens, sliders)                     */
+/* ======================================================================== */
+@mixin title-1()
+  font-family: $font-secondary
+  font-weight: 500
+  font-size: clamp(44px, 7vw, 92px)
+  line-height: 1.02
+
+@mixin title-2()
+  font-family: $font-secondary
+  font-weight: 500
+  font-size: clamp(36px, 4.5vw, 56px)
+  line-height: 1.08
+
+@mixin title-3()
+  font-family: $font-secondary
+  font-weight: 600
+  font-size: Max(26px, 1.9vw)
+  line-height: 1.15
+
+@mixin eyebrow()
+  display: block
+  font-size: 13px
+  letter-spacing: .32em
+  text-transform: uppercase
+  color: $color-tertiary
+
+@mixin link-underline()
+  align-self: flex-start
+  padding: 6px 0
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat
+  font-weight: 600
+  color: $color-tertiary
+  text-decoration: none
+  &:hover,
+  &:focus-visible
+    animation: link-redraw .8s cubic-bezier(.65, 0, .35, 1)
+
+// Flèche ronde de slider (couleur et bordure suivent le texte du bloc)
+@mixin slider-arrow()
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 52px
+  height: 52px
+  padding: 0
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent)
+  border-radius: 50%
+  background: transparent
+  color: inherit
+  cursor: pointer
+  position: relative
+  isolation: isolate
+  overflow: hidden
+  transition: border-color .4s ease-in-out, color .4s ease-in-out
+  // Disque qui se remplit depuis le centre
+  &::before
+    content: ""
+    position: absolute
+    inset: 0
+    z-index: -1
+    border-radius: 50%
+    background-color: $color-tertiary
+    transform: scale(0)
+    transition: transform .45s cubic-bezier(.65, 0, .35, 1)
+  svg
+    transition: transform .45s cubic-bezier(.65, 0, .35, 1)
+  &:hover,
+  &:focus-visible
+    border-color: $color-tertiary
+    color: $color-primary
+    &::before
+      transform: scale(1)
+  // La flèche avance dans sa direction
+  &[class*="prev"]:hover svg
+    transform: translateX(-3px)
+  &[class*="next"]:hover svg
+    transform: translateX(3px)
+  &:focus-visible
+    outline: 2px solid $color-tertiary
+    outline-offset: 3px
+  &.swiper-button-disabled
+    opacity: .4
+    pointer-events: none
+
+// Pastilles de pagination Swiper : zone cliquable de 44 px, barre qui s'allonge sur la slide active
+@mixin slider-dots()
+  position: static
+  display: flex
+  align-items: center
+  width: auto
+  // Swiper impose une largeur pleine aux paginations horizontales
+  &.swiper-pagination-horizontal
+    width: auto
+  .slider-dot
+    display: flex
+    color: inherit
+    align-items: center
+    justify-content: center
+    width: 44px
+    height: 44px
+    padding: 0
+    border: 0
+    background: transparent
+    cursor: pointer
+    &::before
+      content: ""
+      display: block
+      width: 16px
+      height: 4px
+      border-radius: 2px
+      background: color-mix(in srgb, currentColor 45%, transparent)
+      transition: width .3s ease-in-out, background-color .3s ease-in-out
+    &--active::before
+      width: 36px
+      background: $color-tertiary
+
+
+@mixin page-title()
+  font-family: $font-secondary
+  font-weight: 500
+  font-size: clamp(44px, 6vw, 76px)
+  line-height: 1.02
+
+@mixin lead()
+  font-size: Max(17px, 1.319vw)
+  color: $text-lead
+
+// En-tête de section : sur-titre + titre à gauche, lien ou flèches à droite
+@mixin section-header()
+  display: flex
+  flex-wrap: wrap
+  align-items: flex-end
+  justify-content: space-between
+  gap: 24px
+  margin-bottom: Max(16px, 1.667vw)
+  > div:first-child
+    display: flex
+    flex-direction: column
+    gap: 16px
+    max-width: 760px
+  h2
+    margin: 0
+
+// Cadre photo : bordure fine, image couvrante, léger zoom au survol du parent
+@mixin media-frame()
+  overflow: hidden
+  border: 1px solid $border-soft
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    transition: transform .6s ease-in-out
+
+@mixin hover-zoom()
+  &:hover img
+    transform: scale(1.04)
+
+@mixin filters-bar()
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+
+@mixin filter-chip()
+  min-height: 44px
+  padding: 0 22px
+  border: 1px solid $border-strong
+  border-radius: 22px
+  background: transparent
+  color: inherit
+  font: inherit
+  font-size: 14px
+  letter-spacing: .08em
+  cursor: pointer
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out, color .3s ease-in-out
+  &:hover
+    border-color: $color-tertiary
+    background-color: color-mix(in srgb, #{$color-tertiary} 12%, transparent)
+  &:focus-visible
+    outline: 2px solid $color-tertiary
+    outline-offset: 3px
+  &[aria-pressed="true"]
+    border-color: $color-tertiary
+    background-color: $color-tertiary
+    color: $color-primary
+    font-weight: 600
+
+@mixin card-title()
+  margin: 0
+  font-family: $font-secondary
+  font-weight: 600
+  font-size: 28px
+  line-height: 1.15
+  a
+    color: inherit
+    text-decoration: none

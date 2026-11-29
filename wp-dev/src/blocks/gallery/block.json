@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/gallery",
+  "title": "Galerie",
+  "description": "Photos en grille filtrable avec visionneuse, ou en carrousel.",
+  "category": "forge-blocks",
+  "icon": "format-gallery",
+  "keywords": [
+    "galerie",
+    "photos",
+    "carrousel",
+    "images"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

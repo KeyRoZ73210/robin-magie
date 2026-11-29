@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/dates",
+  "title": "Dates (calendrier)",
+  "description": "Calendrier mensuel des spectacles : un clic sur un jour marqué affiche le détail et le bouton Réserver.",
+  "category": "forge-blocks",
+  "icon": "calendar-alt",
+  "keywords": [
+    "dates",
+    "calendrier",
+    "agenda",
+    "spectacle",
+    "réserver"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false
+  }
+}

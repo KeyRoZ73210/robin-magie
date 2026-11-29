@@ -1,0 +1,13 @@
+section(class!="page-header colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      .col-12.col-lg-9.page-header--content
+        <?php if ($eyebrow) : ?>
+        span.page-header--eyebrow <?= esc_html($eyebrow) ?>
+        <?php endif; ?>
+        <?php if ($title) : ?>
+        h1.page-header--title <?= nl2br(esc_html($title)) ?>
+        <?php endif; ?>
+        <?php if ($text) : ?>
+        p.page-header--text <?= nl2br(esc_html($text)) ?>
+        <?php endif; ?>

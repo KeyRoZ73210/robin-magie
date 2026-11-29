@@ -1,0 +1,18 @@
+@use '../../assets/sass/config' as *
+
+.page-header
+  padding-top: Max(56px, 5vw)
+  padding-bottom: Max(40px, 3.333vw)
+  &--content
+    display: flex
+    flex-direction: column
+    gap: 24px
+  &--eyebrow
+    @include eyebrow
+  &--title
+    @include page-title
+    margin: 0
+  &--text
+    @include lead
+    max-width: 700px
+    margin: 0

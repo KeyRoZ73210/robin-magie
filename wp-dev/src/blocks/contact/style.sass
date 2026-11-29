@@ -1,0 +1,127 @@
+@use '../../assets/sass/config' as *
+
+.contact
+  padding-top: Max(56px, 5vw)
+  padding-bottom: Max(64px, 7.778vw)
+  .row
+    row-gap: Max(40px, 3.333vw)
+  &--infos
+    display: flex
+    flex-direction: column
+    gap: 32px
+  &--eyebrow
+    @include eyebrow
+  &--title
+    @include page-title
+    margin: 0
+  &--text
+    @include lead
+    margin: 0
+  &--info
+    display: flex
+    flex-direction: column
+    gap: 8px
+    padding-top: 24px
+    border-top: 1px solid $border-soft
+  &--label
+    font-size: 13px
+    letter-spacing: .16em
+    text-transform: uppercase
+    color: $color-tertiary
+  &--value
+    padding: 4px 0
+    font-family: $font-secondary
+    font-size: 32px
+    line-height: 1.2
+    color: inherit
+    text-decoration: none
+    transition: color .3s ease-in-out
+    &:hover
+      color: $color-tertiary
+  &--email
+    font-size: 28px
+    overflow-wrap: anywhere
+  &--socials
+    display: flex
+    flex-wrap: wrap
+    gap: 8px 24px
+    a
+      padding: 8px 0
+      color: inherit
+      text-decoration: none
+      &:hover
+        color: $color-tertiary
+  // Formulaire
+  &--form
+    display: flex
+    flex-direction: column
+    gap: 24px
+    padding: clamp(24px, 4vw, 48px)
+    border: 1px solid $border-soft
+    background-color: $color-4
+    .row
+      row-gap: 24px
+  &.colored--4 &--form
+    background-color: $color-primary
+  &--form-title
+    margin: 0
+    font-size: 36px
+    line-height: 1.1
+  &--field
+    display: flex
+    flex-direction: column
+    gap: 8px
+    label
+      font-size: 14px
+      color: $text-lead
+    input,
+    select,
+    textarea
+      box-sizing: border-box
+      width: 100%
+      min-height: 48px
+      padding: 0 16px
+      border: 1px solid $border-strong
+      border-radius: 2px
+      background-color: $color-primary
+      color: $color-secondary
+      font: inherit
+      font-size: 16px
+      color-scheme: dark
+      transition: border-color .3s ease-in-out
+      &:hover
+        border-color: color-mix(in srgb, currentColor 55%, transparent)
+      &:focus-visible
+        border-color: $color-tertiary
+        outline: 2px solid $color-tertiary
+        outline-offset: 2px
+      &[aria-invalid="true"]
+        border-color: #F08A8A
+    textarea
+      padding: 14px 16px
+      resize: vertical
+    ::placeholder
+      color: $text-soft
+  &--submit
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 16px
+    .btn
+      min-height: 56px
+      padding: 0 40px
+      &:disabled
+        opacity: .6
+        cursor: progress
+  &--status
+    margin: 0
+    &:empty
+      display: none
+    &[data-state="success"]
+      color: $color-tertiary
+    &[data-state="error"]
+      color: #F08A8A
+  &--note
+    margin: 0
+    font-size: 14px
+    color: $text-soft

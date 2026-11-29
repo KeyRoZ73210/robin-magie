@@ -1,0 +1,49 @@
+section(class!="post-list <?= $archive ? 'post-list--archive ' : '' ?>colored--<?= esc_attr($color) ?>")
+  .container-ext
+    .row
+      <?php if ($eyebrow || $title || $header_link) : ?>
+      .col-12.post-list--header
+        div
+          <?php if ($eyebrow) : ?>
+          span.post-list--eyebrow <?= esc_html($eyebrow) ?>
+          <?php endif; ?>
+          <?php if ($title) : ?>
+          h2.post-list--title <?= nl2br(esc_html($title)) ?>
+          <?php endif; ?>
+        <?php if ($header_link) : ?>
+        a.post-list--link(href!="<?= esc_url($header_link['url']) ?>" target!="<?= esc_attr($header_link['target']) ?>") <?= esc_html($header_link['title']) ?>
+        <?php endif; ?>
+      <?php endif; ?>
+      <?php if ($featured) : ?>
+      .col-12.post-list--featured
+        .row.align-items-center
+          .col-12.col-lg-6.post-list--img <?= get_the_post_thumbnail($featured, 'large') ?>
+          .col-12.col-lg-6.post-list--content
+            span.post-list--category À la une<?= $post_category($featured) ? ' · ' . esc_html($post_category($featured)) : '' ?>
+            h2.post-list--item-title
+              a(href!="<?= esc_url(get_permalink($featured)) ?>") <?= esc_html(get_the_title($featured)) ?>
+            p.post-list--excerpt <?= esc_html(get_the_excerpt($featured)) ?>
+            span.post-list--more(aria-hidden="true") Lire l’article
+      <?php endif; ?>
+      <?php if (count($categories) > 1) : ?>
+      .col-12.post-list--filters(role="group" aria-label="Filtrer par thème")
+        button.post-list--filter(type="button" aria-pressed="true" data-category="") Tous
+        <?php foreach ($categories as $name) : ?>
+        button.post-list--filter(type="button" aria-pressed="false" data-category!="<?= esc_attr($name) ?>") <?= esc_html($name) ?>
+        <?php endforeach; ?>
+      <?php endif; ?>
+      <?php foreach ($posts as $post_id) : ?>
+      article.col-12.col-md-6.col-lg-4.post-list--item(data-category!="<?= esc_attr($post_category($post_id)) ?>")
+        <?php if (has_post_thumbnail($post_id)) : ?>
+        .post-list--img <?= get_the_post_thumbnail($post_id, 'large') ?>
+        <?php endif; ?>
+        <?php if ($post_category($post_id)) : ?>
+        span.post-list--category <?= esc_html($post_category($post_id)) ?>
+        <?php endif; ?>
+        h3.post-list--item-title
+          a(href!="<?= esc_url(get_permalink($post_id)) ?>") <?= esc_html(get_the_title($post_id)) ?>
+        <?php if ($archive) : ?>
+        p.post-list--excerpt <?= esc_html(get_the_excerpt($post_id)) ?>
+        span.post-list--more(aria-hidden="true") Lire l’article
+        <?php endif; ?>
+      <?php endforeach; ?>

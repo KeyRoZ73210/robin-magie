@@ -9,7 +9,8 @@
  *   nonce    = valeur de theme_contact_nonce()          (jeton de sécurité, valable ~12 h)
  *   website  = champ piège, invisible, qui doit rester vide (theme_contact_honeypot())
  *   email, message                                       (obligatoires)
- *   prenom, nom, entreprise, tel, pro, opt-in           (facultatifs)
+ *   prenom, nom, entreprise, tel, prestation, date,
+ *   pro, opt-in                                         (facultatifs)
  *
  * Réponse JSON : { success: true|false, data: { message: "…" } }
  *
@@ -112,6 +113,8 @@ function theme_contact_handle(): void {
 	$nom = theme_contact_field('nom');
 	$entreprise = theme_contact_field('entreprise');
 	$tel = theme_contact_field('tel', 30);
+	$prestation = theme_contact_field('prestation', 80);
+	$date = theme_contact_field('date', 30);
 	$pro = !empty($_POST['pro']);
 	$optIn = !empty($_POST['opt-in']);
 
@@ -128,6 +131,12 @@ function theme_contact_handle(): void {
 	}
 	if ($tel !== '') {
 		$lines[] = 'Téléphone : ' . esc_html($tel);
+	}
+	if ($prestation !== '') {
+		$lines[] = 'Prestation souhaitée : ' . esc_html($prestation);
+	}
+	if ($date !== '') {
+		$lines[] = 'Date envisagée : ' . esc_html($date);
 	}
 	$lines[] = 'Accepte de recevoir des informations : ' . ($optIn ? 'oui' : 'non');
 	$lines[] = '';

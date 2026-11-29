@@ -1,0 +1,88 @@
+@use '../../assets/sass/config' as *
+
+.hero-slider
+  padding-top: 0
+  padding-bottom: 0
+  .row
+    row-gap: Max(24px, 1.667vw)
+  position: relative
+  &--slide
+    position: relative
+    // Toutes les slides prennent la hauteur de la plus haute (effet fondu)
+    height: auto
+    display: flex
+    align-items: flex-end
+    min-height: clamp(560px, 50vw, 760px)
+    padding: Max(96px, 9.722vw) 0 Max(160px, 11.111vw)
+  &--img
+    position: absolute
+    inset: 0
+    z-index: 0
+    overflow: hidden
+    img
+      width: 100%
+      height: 100%
+      object-fit: cover
+    // Voile sombre : le texte reste lisible quelle que soit la photo
+    &::after
+      content: ""
+      position: absolute
+      inset: 0
+      background: linear-gradient(0deg, color-mix(in srgb, #{$color-primary} 92%, transparent) 0%, color-mix(in srgb, #{$color-primary} 55%, transparent) 60%, color-mix(in srgb, #{$color-primary} 35%, transparent) 100%)
+      @include breakpoint_md()
+        background: linear-gradient(90deg, color-mix(in srgb, #{$color-primary} 92%, transparent) 0%, color-mix(in srgb, #{$color-primary} 55%, transparent) 55%, color-mix(in srgb, #{$color-primary} 15%, transparent) 100%)
+  &--content
+    position: relative
+    z-index: 1
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 24px
+    transition: opacity .4s ease-in-out
+  // Pendant le fondu, le texte des autres slides disparaît tout de suite (pas de textes superposés)
+  .swiper-initialized &--slide:not(.swiper-slide-active) &--content
+    opacity: 0
+  &--title
+    max-width: 15ch
+    margin: 0
+  &--text
+    @include lead
+    max-width: 56ch
+    margin: 0
+  &--buttons
+    display: flex
+    flex-wrap: wrap
+    gap: 16px
+    margin-top: 8px
+  // Barre de contrôles posée sur la photo, sous le texte
+  &--controls
+    position: absolute
+    right: 0
+    bottom: Max(48px, 3.333vw)
+    left: 0
+    z-index: 2
+    pointer-events: none
+    .row
+      row-gap: 0
+  &--nav
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 16px 32px
+    pointer-events: auto
+  &--arrows
+    display: flex
+    gap: 12px
+  &--count
+    font-size: 14px
+    letter-spacing: .16em
+    color: color-mix(in srgb, currentColor 85%, transparent)
+  &--eyebrow
+    @include eyebrow
+  &--title
+    @include title-1
+  &--prev,
+  &--next
+    @include slider-arrow
+  &--dots
+    @include slider-dots

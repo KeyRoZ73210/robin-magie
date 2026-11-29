@@ -22,6 +22,10 @@ if (!defined('THEME_IMG')) {
 // show_admin_bar(false);
 
 require_once get_template_directory() . '/inc/contact.php';
+require_once get_template_directory() . '/inc/theme-options.php';
+require_once get_template_directory() . '/inc/dates.php';
+require_once get_template_directory() . '/inc/article.php';
+require_once get_template_directory() . '/inc/typography.php';
 
 /* ========================================================================= *\
 **  === SECURE API REST                                                      *|
@@ -92,6 +96,18 @@ function theme_setup() {
 **  === ENQUEUE SCRIPTS AND STYLES                                           *|
 \* ========================================================================= */
 
+// Chemin et version du JS du thème : non minifié en local, minifié ailleurs, avec repli sur l'autre.
+function theme_js_asset() {
+	$is_dev  = in_array(wp_get_environment_type(), ['local', 'development'], true);
+	$js_file = $is_dev ? '/assets/js/main.js' : '/assets/js/main.min.js';
+	$dir     = get_template_directory();
+	if (!file_exists($dir . $js_file)) {
+		$js_file = $is_dev ? '/assets/js/main.min.js' : '/assets/js/main.js';
+	}
+	$version = file_exists($dir . $js_file) ? filemtime($dir . $js_file) : THEME_VERSION;
+	return [get_template_directory_uri() . $js_file, $version];
+}
+
 function theme_scripts_styles() {
 	wp_enqueue_style('style', THEME_URI . '/style.css', [], THEME_VERSION);
 
@@ -99,28 +115,34 @@ function theme_scripts_styles() {
 	$is_dev = in_array(wp_get_environment_type(), ['local', 'development'], true);
 
 	$css_file = $is_dev ? '/assets/css/main.css' : '/assets/css/main.min.css';
-	$js_file  = $is_dev ? '/assets/js/main.js'  : '/assets/js/main.min.js';
 
 	// Si le build demandé n'existe pas (ex. build de production testé en local), on prend l'autre.
 	$dir = get_template_directory();
 	if (!file_exists($dir . $css_file)) {
 		$css_file = $is_dev ? '/assets/css/main.min.css' : '/assets/css/main.css';
 	}
-	if (!file_exists($dir . $js_file)) {
-		$js_file = $is_dev ? '/assets/js/main.min.js' : '/assets/js/main.js';
-	}
 
 	$css_path = $dir . $css_file;
-	$js_path  = $dir . $js_file;
 
 	// La date du fichier sert de version : le navigateur recharge dès que le fichier change.
 	$css_version = file_exists($css_path) ? filemtime($css_path) : THEME_VERSION;
-	$js_version  = file_exists($js_path)  ? filemtime($js_path)  : THEME_VERSION;
+
+	[$js_url, $js_version] = theme_js_asset();
 
 	wp_enqueue_style('main', get_template_directory_uri() . $css_file, [], $css_version);
-	wp_enqueue_script('main', get_template_directory_uri() . $js_file, [], $js_version, true);
+	wp_enqueue_script('main', $js_url, [], $js_version, true);
 }
 add_action('wp_enqueue_scripts', 'theme_scripts_styles');
+
+// Charge aussi le JS du thème dans l'éditeur (iframe comprise) pour que les sliders s'y animent.
+function theme_editor_scripts() {
+	if (!is_admin()) {
+		return;
+	}
+	[$js_url, $js_version] = theme_js_asset();
+	wp_enqueue_script('main-editor', $js_url, [], $js_version, true);
+}
+add_action('enqueue_block_assets', 'theme_editor_scripts');
 
 // Le script principal est chargé en module (le navigateur le diffère tout seul).
 add_filter('script_loader_tag', function ($tag, $handle, $src) {
@@ -151,44 +173,7 @@ add_action('init', function () {
 **  === THEME OPTIONS (Secure Custom Fields)                                                *|
 \* ========================================================================= */
 
-add_action('acf/init', function () {
-	if (!function_exists('acf_add_options_page')) {
-		return;
-	}
-
-	acf_add_options_page([
-		'page_title' => 'Theme Options',
-		'menu_title' => 'Theme Options',
-		'menu_slug'  => 'theme-options',
-		// Éditeurs et administrateurs seulement : cette page règle le destinataire du formulaire de contact.
-		'capability' => 'edit_others_posts',
-		'icon_url'   => 'dashicons-admin-generic',
-		'position'   => 2,
-	]);
-
-	acf_add_options_sub_page([
-		'page_title'  => 'Settings',
-		'menu_title'  => 'Settings',
-		'menu_slug'   => 'theme-options-settings',
-		'parent_slug' => 'theme-options',
-		'capability'  => 'edit_others_posts',
-	]);
-});
-
-// Champs de la page d'options, déclarés en PHP (versionnés dans Git).
-add_action('acf/include_fields', function () {
-	if (!function_exists('acf_add_local_field_group')) {
-		return;
-	}
-	acf_add_local_field_group([
-		'key'      => 'group_theme_options',
-		'title'    => 'Réglages du thème',
-		'fields'   => [
-			['key' => 'field_theme_mail', 'name' => 'mail', 'label' => 'E-mail de réception du formulaire de contact', 'type' => 'email'],
-		],
-		'location' => [[['param' => 'options_page', 'operator' => '==', 'value' => 'theme-options']]],
-	]);
-});
+// La page et ses champs sont dans inc/theme-options.php
 
 if (!function_exists('getThemeOption')) {
 	/**
